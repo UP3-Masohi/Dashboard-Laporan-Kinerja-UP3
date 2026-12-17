@@ -173,6 +173,11 @@
 
     var single = f.d1 === f.d2;
     var kpiHtml = '', tblHtml = '';
+    // Halaman ULP: bila yang dipilih persis semua ULP dan rentang dimulai dari awal bulan, kartu TARGET
+    // mengikuti TARGET KOMULATIF unit induk (UP3) di sheet, bukan jumlah target harian tiap ULP.
+    var ulpAll = state.units.filter(function (u) { return u !== CONFIG.up3Name; });
+    var useUp3Total = page === 'ulp' && ulpAll.length > 0 && sel.length === ulpAll.length && !selMap[CONFIG.up3Name] && f.d1 === C.monthStart(f.d2);
+    var up3Only = {}; up3Only[CONFIG.up3Name] = true;
     CONFIG.kpis.forEach(function (k) {
       var rows = state.data[k.key];
       if (!rows) return;
@@ -198,12 +203,17 @@
             return '<tr><td class="n">' + (i + 1) + '.</td><td class="l">' + esc(p.unit) + '</td><td>' + fmtNum(p.t, k.decimals) + '</td><td>' + fmtNum(p.r, k.decimals) + '</td><td>' + fmtPct(p.pct, 2) + '</td></tr>';
           }).join('') + '</tbody></table></div></div>';
       } else {
+        var tgt = s.period.t, tgtPct = s.period.pct;
+        if (useUp3Total) {
+          var up3t = C.monthTarget(rows, up3Only, f.d2);
+          if (up3t !== null) { tgt = up3t; tgtPct = C.pct(k.kind, up3t, s.period.r); }
+        }
         kpiHtml +=
           '<div class="kblock">' +
             '<div class="kicon">' + iconHtml(k.icon) + '</div>' +
-            card('TARGET', fmtNum(s.period.t, k.decimals)) +
+            card('TARGET', fmtNum(tgt, k.decimals)) +
             card('REALISASI', fmtNum(s.period.r, k.decimals)) +
-            pcard('KOMULATIF', s.period.pct) +
+            pcard('KOMULATIF', tgtPct) +
             '<div class="klabel">' + esc(label) + '</div>' +
           '</div>';
         tblHtml +=

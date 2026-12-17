@@ -13,7 +13,8 @@ kinerja UP3 Masohi dan ULP-nya. Data dibaca langsung oleh browser dari Google Sh
   Target komulatif = target bulanan per unit: di tab input ada di kolom ringkasan tanpa judul tepat
   setelah tanggal terakhir tiap bulan (baris Target); bila kosong, dilengkapi dari kolom F tab DB;
   bila keduanya tidak ada, jumlah target harian. Target harian/periode dan tabel per unit = jumlah
-  target harian.
+  target harian. Pengecualian (di `app.js`): kartu TARGET halaman ULP memakai target komulatif UP3
+  bila yang dipilih persis semua ULP dan rentang dimulai dari awal bulan.
 - `assets/js/app.js` — filter, perpindahan halaman, render, dan fitur "Kirim ke WhatsApp"
   (screenshot satu halaman dengan html2canvas yang dimuat dari CDN hanya saat tombol ditekan;
   teks pesan per halaman ada di konstanta `WA_TEXT`, bisa diedit pengguna di dialog sebelum dikirim)
